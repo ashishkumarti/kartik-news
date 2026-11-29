@@ -1,4 +1,5 @@
-import { supabase } from "./supabase";
+﻿import { supabase } from "./supabase";
 export type Article={id:string;title:string;slug:string;summary:string|null;content:string|null;category:string;featured_image:string|null;video_url:string|null;author:string|null;published_at:string|null};
+function normalizeSlug(value:string){let decoded=value;try{decoded=decodeURIComponent(value)}catch{}return decoded.toLowerCase().trim().replace(/\s+/g,"-").replace(/-+/g,"-");}
 export async function getPublishedNews(){const {data}=await supabase().from("articles").select("*").eq("status","published").order("published_at",{ascending:false}).limit(30);return (data||[]) as Article[];}
-export async function getArticle(slug:string){const {data}=await supabase().from("articles").select("*").eq("slug",slug).eq("status","published").maybeSingle();return data as Article|null;}
+export async function getArticle(slug:string){const db=supabase();const {data}=await db.from("articles").select("*").eq("slug",slug).eq("status","published").maybeSingle();if(data)return data as Article;const {data:published}=await db.from("articles").select("*").eq("status","published");const target=normalizeSlug(slug);return ((published||[]).find((article:any)=>normalizeSlug(article.slug)===target)||null) as Article|null;}

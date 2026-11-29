@@ -2,3 +2,149 @@
 @import "tailwindcss";
 :root{--ink:#111827;--muted:#667085;--line:#e7e9ee;--paper:#fff;--accent:#c62828}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}.serif{font-family:'Playfair Display',Georgia,serif}.wrap{max-width:1200px;margin:0 auto;padding:0 22px}.topline{background:#101827;color:#fff;font-size:12px;padding:9px 0}.brand{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:34px;letter-spacing:-1.5px}.brand em{color:var(--accent);font-style:normal}.nav{display:flex;gap:25px;align-items:center;overflow:auto;white-space:nowrap}.nav a{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}.breaking{background:#f9eeee;border-left:4px solid var(--accent);padding:12px 16px;font-size:14px}.breaking b{color:var(--accent);margin-right:12px}.section-title{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;margin:30px 0 16px}.section-title:after{content:'';height:1px;background:var(--line);flex:1}.grid{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:22px}.hero-img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#eceff3}.thumb{width:100%;aspect-ratio:16/10;object-fit:cover;background:#eceff3}.kicker{font-size:11px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.08em}.headline{font-family:'Playfair Display',Georgia,serif;font-weight:700;line-height:1.15;letter-spacing:-.3px}.meta{font-size:12px;color:var(--muted);margin-top:10px}.card h3{font-size:21px;margin:8px 0}.small-card{display:grid;grid-template-columns:115px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.small-card img{width:115px;height:82px;object-fit:cover}.small-card h3{font-size:17px;margin:5px 0;line-height:1.25}.footer{background:#101827;color:#e8edf5;margin-top:60px;padding:40px 0}.article-body{font-size:18px;line-height:1.8;max-width:760px}.article-body p{margin:0 0 22px}@media(max-width:760px){.wrap{padding:0 16px}.brand{font-size:29px}.nav{gap:18px}.grid{grid-template-columns:1fr;gap:18px}.small-card{grid-template-columns:100px 1fr}.small-card img{width:100px;height:76px}.headline{font-size:32px}.hero-img{aspect-ratio:16/9}.hide-mobile{display:none}.section-title{margin-top:24px}}
+
+/* Kartik News dark theme */
+:root {
+  color-scheme: dark;
+  --ink: #f3f4f6;
+  --muted: #a1a8b5;
+  --line: #2a303b;
+  --paper: #090b0f;
+  --panel: #11151c;
+  --panel-raised: #171c25;
+  --accent: #f04444;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+::selection {
+  background: rgba(240, 68, 68, .35);
+  color: #fff;
+}
+
+.topline {
+  background: #050608;
+  color: #c6ccd6;
+  border-bottom: 1px solid var(--line);
+}
+
+header.wrap {
+  background: var(--paper);
+}
+
+.nav {
+  border-color: var(--line);
+}
+
+.nav a,
+.footer nav a {
+  transition: color .18s ease;
+}
+
+.nav a:hover,
+.footer nav a:hover {
+  color: #ff7777;
+}
+
+.breaking {
+  background: #1b1114;
+  color: #f4dede;
+  border-left-color: var(--accent);
+  border-radius: 0 8px 8px 0;
+}
+
+.section-title {
+  color: #f3f4f6;
+}
+
+.section-title:after {
+  background: linear-gradient(90deg, var(--accent), var(--line));
+}
+
+.card {
+  min-width: 0;
+  padding: 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+
+.card:hover {
+  background: var(--panel-raised);
+  border-color: #454d5b;
+  transform: translateY(-2px);
+}
+
+/* A visible separator keeps adjacent article cards easy to scan. */
+.card + .card {
+  border-top: 1px solid var(--line);
+}
+
+.small-card {
+  border-bottom-color: var(--line);
+}
+
+.small-card:hover h3,
+.card a:hover h1,
+.card a:hover h2,
+.card a:hover h3 {
+  color: #ff7777;
+}
+
+.hero-img,
+.thumb,
+.small-card img {
+  background: #1c222c;
+  border-radius: 7px;
+}
+
+.headline {
+  color: #f5f6f8;
+}
+
+.meta,
+.text-slate-600 {
+  color: var(--muted) !important;
+}
+
+.text-blue-700 {
+  color: #ff7777 !important;
+}
+
+.border,
+.border-y {
+  border-color: var(--line) !important;
+}
+
+input,
+textarea,
+select {
+  background: #11151c;
+  color: var(--ink);
+  border-color: var(--line) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #7d8796;
+}
+
+.footer {
+  background: #050608;
+  border-top: 1px solid var(--line);
+  color: #e8edf5;
+}
+
+.article-body {
+  color: #d4d8e0;
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 13px;
+  }
+}
